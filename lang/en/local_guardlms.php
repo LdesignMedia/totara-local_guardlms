@@ -46,5 +46,6 @@ $string['error:disconnected'] = 'Connect this site to GuardLMS before sending in
 $string['error:nottotara'] = 'Installed Totara release metadata is missing. This plugin requires Totara.';
 $string['error:inventory'] = 'The installed plugin inventory is incomplete or exceeds the supported limit. No partial inventory was sent.';
 $string['error:post'] = 'This action requires a POST request.';
+$string['error:receipt'] = 'GuardLMS did not return a valid inventory receipt. Retry the push.';
 $string['error:stale'] = 'GuardLMS already has a newer inventory. Check this server clock.';
 $string['privacy:metadata'] = 'The plugin stores site connection settings and reports installed software metadata. It does not store or send personal data.';
