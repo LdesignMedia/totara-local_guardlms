@@ -31,12 +31,13 @@ class curl {
     public static int $status = 200;
     public static int $errno = 0;
     public static array $data = [];
+    public static array $exchange = [];
     private array $headers;
     public function __construct($options) {}
     public function setHeader($headers) { $this->headers = $headers; }
     public function post($url, $body, $options) {
         self::$calls[] = compact('url', 'body', 'options') + ['headers' => $this->headers];
-        return json_encode(['data' => self::$data]);
+        return json_encode(['data' => str_ends_with($url, '/exchange') ? self::$exchange : self::$data]);
     }
     public function get_info() { return ['http_code' => self::$status]; }
     public function get_errno() { return self::$errno; }
@@ -127,6 +128,10 @@ try {
     try { connector::push(); } catch (RuntimeException $e) {}
     check(count(curl::$calls) === $before, 'registry failure sends no partial inventory');
     unset(core_plugin_manager::$plugins['local']['broken']);
+    curl::$data = [];
+    set_config('lastpush', 123, 'local_guardlms');
+    refuses(fn() => connector::push(), 'error:receipt');
+    check((int)$values['lastpush'] === 123 && !empty($values['lastpushfailed']), 'invalid receipt preserves freshness');
     curl::$data = ['stale' => false, 'components_upserted' => 4];
     connector::push();
     check(!empty($values['lastpush']), 'accepted push updates freshness');
@@ -153,7 +158,8 @@ try {
     refuses(fn() => connector::complete(str_repeat('a', 64), $url->params['state']), 'error:state');
     $USER->id = 7;
     $url = connector::start();
-    curl::$data = ['token' => 'new-test-token', 'verification_token' => 'fixture-verification', 'expires_at' => '2027-01-01'];
+    curl::$exchange = ['token' => 'new-test-token', 'verification_token' => 'fixture-verification', 'expires_at' => '2027-01-01'];
+    unset_config('lastpush', 'local_guardlms');
     connector::complete(str_repeat('a', 64), $url->params['state']);
     check(credentials::get() === 'new-test-token', 'successful exchange stores encrypted token');
     check(!empty($values['lastpush']) && $values['verificationtoken'] === 'fixture-verification', 'successful connect sends initial push');

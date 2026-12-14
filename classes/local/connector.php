@@ -91,7 +91,10 @@ class connector {
         }
         try {
             $data = client::post('/api/externalpush/totara', collector::build_payload(), credentials::get());
-            if (!empty($data['stale'])) {
+            if (!is_bool($data['stale'] ?? null)) {
+                throw new \moodle_exception('error:receipt', 'local_guardlms');
+            }
+            if ($data['stale']) {
                 throw new \moodle_exception('error:stale', 'local_guardlms');
             }
             set_config('lastpush', time(), 'local_guardlms');
