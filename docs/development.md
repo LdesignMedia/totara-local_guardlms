@@ -1,6 +1,6 @@
 # Development, tests and compatibility
 
-The connector is alpha 0.1.0. Real Totara runtime/browser E2E verification is
+The connector is alpha 0.1.1. Real Totara runtime/browser E2E verification is
 pending; the standalone checks use explicit Totara API/transport doubles.
 
 ## Requirements and current validation

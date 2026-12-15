@@ -20,9 +20,9 @@ jobs:
       - name: Standalone regression checks (Totara APIs doubled)
         run: php tests/unit.php
       - name: Package
-        run: ./scripts/package.sh /tmp/guardlms-totara-0.1.0.zip
+        run: ./scripts/package.sh /tmp/guardlms-totara-0.1.1.zip
       - uses: actions/upload-artifact@v4
         if: matrix.php == '8.2'
         with:
           name: guardlms-totara-alpha
-          path: /tmp/guardlms-totara-0.1.0.zip
+          path: /tmp/guardlms-totara-0.1.1.zip

@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'local_guardlms';
-$plugin->version = 2026110400;
+$plugin->version = 2026121500;
 $plugin->requires = 2022042600; // Totara 16; runtime compatibility still requires validation.
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.1.0';
+$plugin->release = '0.1.1';
