@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
-output="${1:?Usage: package.sh /absolute/output/guardlms-totara-0.1.0.zip}"
+output="${1:?Usage: package.sh /absolute/output/guardlms-totara-0.1.1.zip}"
 [[ "$output" == /* ]] || { echo 'Use an absolute output path.' >&2; exit 1; }
 [[ ! -e "$output" ]] || { echo 'Output already exists; choose a new path.' >&2; exit 1; }
 stage="$(mktemp -d)"

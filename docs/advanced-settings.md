@@ -11,7 +11,7 @@ connection data on backups or cloned sites.
 ```sh
 git clone git@github.com:LdesignMedia/totara-local_guardlms.git
 cd totara-local_guardlms
-./scripts/package.sh "$PWD/dist/guardlms-totara-0.1.0.zip"
+./scripts/package.sh "$PWD/dist/guardlms-totara-0.1.1.zip"
 ```
 
 The archive contains an installable **`guardlms/`** directory, the GPL license and

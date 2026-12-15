@@ -8,7 +8,7 @@ its installed software inventory up to date in the dashboard.
 The plugin reports Totara, installed plugins and the server environment once a
 day. Connect through the administrator page without creating or copying an API key.
 
-**Alpha 0.1.0:** real Totara runtime and browser E2E verification is still pending.
+**Alpha 0.1.1:** real Totara runtime and browser E2E verification is still pending.
 The intended Totara 16+ baseline has not been verified on a licensed installation.
 See [compatibility and validation](docs/development.md) before evaluating it on a
 disposable Totara site.
